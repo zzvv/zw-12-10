@@ -9,6 +9,7 @@ import NCRForm from './pages/NCRForm'
 import CAPAList from './pages/CAPAList'
 import CAPAForm from './pages/CAPAForm'
 import QualityReport from './pages/QualityReport'
+import BatchTrace from './pages/BatchTrace'
 
 function App() {
   return (
@@ -23,6 +24,7 @@ function App() {
           <Route path="capa" element={<CAPAList />} />
           <Route path="capa/new" element={<CAPAForm />} />
           <Route path="reports" element={<QualityReport />} />
+          <Route path="batch-trace" element={<BatchTrace />} />
         </Route>
       </Routes>
     </QualityProvider>

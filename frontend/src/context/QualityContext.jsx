@@ -9,6 +9,7 @@ export const QualityProvider = ({ children }) => {
   const [ncrs, setNcrs] = useState([])
   const [capas, setCapas] = useState([])
   const [stats, setStats] = useState(null)
+  const [batchTrace, setBatchTrace] = useState(null)
   const [loading, setLoading] = useState(false)
 
   const fetchInspections = useCallback(async (filters = {}) => {
@@ -51,6 +52,21 @@ export const QualityProvider = ({ children }) => {
     } catch (err) { console.error(err) }
   }, [])
 
+  const fetchBatchTrace = useCallback(async (batchNo) => {
+    setLoading(true)
+    try {
+      const res = await axios.get(`${API_BASE}/batch-trace/${encodeURIComponent(batchNo)}`)
+      setBatchTrace(res.data.data)
+      return res.data
+    } catch (err) {
+      console.error(err)
+      setBatchTrace(null)
+      return { success: false, message: err.message }
+    } finally {
+      setLoading(false)
+    }
+  }, [])
+
   const createInspection = async (data) => {
     const res = await axios.post(`${API_BASE}/inspections`, data)
     await fetchInspections()
@@ -78,8 +94,8 @@ export const QualityProvider = ({ children }) => {
 
   return (
     <QualityContext.Provider value={{
-      inspections, ncrs, capas, stats, loading,
-      fetchInspections, fetchNCRs, fetchCAPAs, fetchStats,
+      inspections, ncrs, capas, stats, batchTrace, loading,
+      fetchInspections, fetchNCRs, fetchCAPAs, fetchStats, fetchBatchTrace,
       createInspection, createNCR, createCAPA
     }}>
       {children}

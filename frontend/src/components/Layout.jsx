@@ -1,11 +1,12 @@
 import { Link, useLocation } from 'react-router-dom'
-import { LayoutDashboard, ClipboardCheck, AlertTriangle, Wrench, BarChart3 } from 'lucide-react'
+import { LayoutDashboard, ClipboardCheck, AlertTriangle, Wrench, BarChart3, Search } from 'lucide-react'
 
 const navItems = [
   { path: '/', label: '仪表盘', icon: LayoutDashboard },
   { path: '/inspections', label: '检验管理', icon: ClipboardCheck },
   { path: '/ncr', label: '不合格品 NCR', icon: AlertTriangle },
   { path: '/capa', label: '纠正预防 CAPA', icon: Wrench },
+  { path: '/batch-trace', label: '批次档案追踪', icon: Search },
   { path: '/reports', label: '质量报表', icon: BarChart3 },
 ]
 

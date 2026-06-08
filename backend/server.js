@@ -6,6 +6,7 @@ const inspectionRoutes = require('./routes/inspections');
 const ncrRoutes = require('./routes/ncr');
 const capaRoutes = require('./routes/capa');
 const dashboardRoutes = require('./routes/dashboard');
+const batchTraceRoutes = require('./routes/batchTrace');
 
 dotenv.config();
 connectDB();
@@ -20,6 +21,7 @@ app.use('/api/inspections', inspectionRoutes);
 app.use('/api/ncr', ncrRoutes);
 app.use('/api/capa', capaRoutes);
 app.use('/api/dashboard', dashboardRoutes);
+app.use('/api/batch-trace', batchTraceRoutes);
 
 app.get('/health', (req, res) => {
   res.json({ status: 'ok', timestamp: new Date().toISOString() });
